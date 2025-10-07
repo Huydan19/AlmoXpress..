@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlmoXpress - Sistema de Almoxarifado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AlmoXpress</h1>
+            <p>Sistema de Gestão de Almoxarifado</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" data-tab="home">Início</a></li>
+                <li><a href="#" class="nav-link" data-tab="company">Apresentação da Empresa</a></li>
+                <li><a href="#" class="nav-link" data-tab="products">Cadastro de Produtos</a></li>
+                <li><a href="#" class="nav-link" data-tab="search">Busca Rápida</a></li>
+                <li><a href="#" class="nav-link" data-tab="stock">Controle de Estoque</a></li>
+                <li><a href="#" class="nav-link" data-tab="reports">Relatórios</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Aba Início -->
+            <section id="home" class="tab-content active">
+                <div class="hero">
+                    <h2>Bem-vindo ao AlmoXpress</h2>
+                    <p>O sistema completo para gestão de almoxarifado da sua empresa</p>
+                    <div class="features">
+                        <div class="feature-card clickable" onclick="document.querySelector('[data-tab=&quot;stock&quot;]').click()">
+                            <h3>📦 Controle de Estoque</h3>
+                            <p>Gerencie seu estoque de forma eficiente</p>
+                        </div>
+                        <div class="feature-card clickable" onclick="document.querySelector('[data-tab=&quot;reports&quot;]').click()">
+                            <h3>📊 Relatórios</h3>
+                            <p>Acompanhe movimentações e relatórios detalhados</p>
+                        </div>
+                        <div class="feature-card clickable" onclick="document.querySelector('[data-tab=&quot;search&quot;]').click()">
+                            <h3>🔍 Busca Rápida</h3>
+                            <p>Encontre produtos rapidamente</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Apresentação da Empresa -->
+            <section id="company" class="tab-content">
+                <div class="company-presentation">
+                    <h2>Apresentação da Empresa</h2>
+                    
+                    <div class="company-info">
+                        <div class="company-card">
+                            <h3>Nossa História</h3>
+                            <p>A AlmoXpress foi fundada em 2020 com o objetivo de revolucionar a gestão de almoxarifados empresariais. Nossa missão é simplificar processos complexos e aumentar a eficiência operacional das empresas.</p>
+                        </div>
+
+                        <div class="company-card">
+                            <h3>Nossa Missão</h3>
+                            <p>Fornecer soluções tecnológicas inovadoras para gestão de estoque e almoxarifado, garantindo controle total sobre os recursos materiais das empresas.</p>
+                        </div>
+
+                        <div class="company-card">
+                            <h3>Nossos Valores</h3>
+                            <ul>
+                                <li>Inovação constante</li>
+                                <li>Qualidade superior</li>
+                                <li>Atendimento personalizado</li>
+                                <li>Transparência nos processos</li>
+                            </ul>
+                        </div>
+
+                        <div class="company-card">
+                            <h3>Equipe</h3>
+                            <p>Contamos com uma equipe especializada em tecnologia e gestão empresarial, pronta para oferecer o melhor suporte aos nossos clientes.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info">
+                        <h3>Contato</h3>
+                        <div class="contact-details">
+                            <p><strong>Email:</strong> 0001066025@senaimgaluno.com.br</p>
+                            <p><strong>Telefone:</strong> (31) 99445-5891</p>
+                            <p><strong>Endereço:</strong> Belo Horizonte, MG - Brasil</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Cadastro de Produtos -->
+            <section id="products" class="tab-content">
+                <div class="products-section">
+                    <h2>Cadastro de Produtos</h2>
+                    
+                    <form id="productForm" class="product-form">
+                        <div class="form-group">
+                            <label for="productCode">Código do Produto:</label>
+                            <input type="text" id="productCode" name="productCode" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productName">Nome do Produto:</label>
+                            <input type="text" id="productName" name="productName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productDescription">Descrição:</label>
+                            <textarea id="productDescription" name="productDescription" rows="3"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productCategory">Categoria:</label>
+                                <select id="productCategory" name="productCategory" required>
+                                    <option value="">Selecione uma categoria</option>
+                                    <option value="eletronicos">Eletrônicos</option>
+                                    <option value="escritorio">Material de Escritório</option>
+                                    <option value="limpeza">Produtos de Limpeza</option>
+                                    <option value="ferramentas">Ferramentas</option>
+                                    <option value="outros">Outros</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="productUnit">Unidade:</label>
+                                <select id="productUnit" name="productUnit" required>
+                                    <option value="">Selecione a unidade</option>
+                                    <option value="unidade">Unidade</option>
+                                    <option value="kg">Quilograma</option>
+                                    <option value="litro">Litro</option>
+                                    <option value="metro">Metro</option>
+                                    <option value="caixa">Caixa</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPrice">Preço Unitário (R$):</label>
+                                <input type="number" id="productPrice" name="productPrice" step="0.01" min="0">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="productQuantity">Quantidade Inicial:</label>
+                                <input type="number" id="productQuantity" name="productQuantity" min="0" value="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productSupplier">Fornecedor:</label>
+                            <input type="text" id="productSupplier" name="productSupplier">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productLocation">Localização no Almoxarifado:</label>
+                            <input type="text" id="productLocation" name="productLocation" placeholder="Ex: Prateleira A1">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Cadastrar Produto</button>
+                            <button type="button" class="btn btn-secondary" onclick="clearForm()">Limpar Formulário</button>
+                        </div>
+                    </form>
+
+                    <div class="products-list">
+                        <h3>Produtos Cadastrados</h3>
+                        <div id="productsTable" class="products-table">
+                            <div class="table-header">
+                                <div>Código</div>
+                                <div>Nome</div>
+                                <div>Categoria</div>
+                                <div>Quantidade</div>
+                                <div>Preço</div>
+                                <div>Ações</div>
+                            </div>
+                            <div id="productsList" class="table-body">
+                                <!-- Produtos serão inseridos aqui via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Busca Rápida -->
+            <section id="search" class="tab-content">
+                <div class="search-section">
+                    <h2>Busca Rápida</h2>
+                    
+                    <div class="search-container">
+                        <div class="search-box">
+                            <input type="text" id="quickSearchInput" placeholder="Digite código, nome ou descrição do produto...">
+                            <button id="quickSearchBtn" class="btn btn-primary">Buscar</button>
+                        </div>
+                        
+                        <div class="search-filters">
+                            <div class="filter-group">
+                                <label for="categoryFilter">Categoria:</label>
+                                <select id="categoryFilter">
+                                    <option value="">Todas as categorias</option>
+                                    <option value="eletronicos">Eletrônicos</option>
+                                    <option value="escritorio">Material de Escritório</option>
+                                    <option value="limpeza">Produtos de Limpeza</option>
+                                    <option value="ferramentas">Ferramentas</option>
+                                    <option value="outros">Outros</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="stockFilter">Estoque:</label>
+                                <select id="stockFilter">
+                                    <option value="">Todos</option>
+                                    <option value="low">Estoque baixo (≤ 5)</option>
+                                    <option value="out">Sem estoque (= 0)</option>
+                                    <option value="available">Com estoque (> 0)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="priceFilter">Faixa de Preço:</label>
+                                <select id="priceFilter">
+                                    <option value="">Todas as faixas</option>
+                                    <option value="0-10">R$ 0 - R$ 10</option>
+                                    <option value="10-50">R$ 10 - R$ 50</option>
+                                    <option value="50-100">R$ 50 - R$ 100</option>
+                                    <option value="100+">Acima de R$ 100</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="search-results">
+                        <h3>Resultados da Busca</h3>
+                        <div id="searchResults" class="search-results-container">
+                            <div class="no-results">
+                                <p>Digite um termo de busca ou use os filtros para encontrar produtos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Controle de Estoque -->
+            <section id="stock" class="tab-content">
+                <div class="stock-section">
+                    <h2>Controle de Estoque</h2>
+                    
+                    <div class="stock-controls">
+                        <div class="stock-form">
+                            <h3>Movimentação de Estoque</h3>
+                            <form id="stockMovementForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="movementProduct">Produto:</label>
+                                        <select id="movementProduct" required>
+                                            <option value="">Selecione um produto</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="movementType">Tipo de Movimentação:</label>
+                                        <select id="movementType" required>
+                                            <option value="">Selecione o tipo</option>
+                                            <option value="entrada">Entrada</option>
+                                            <option value="saida">Saída</option>
+                                            <option value="ajuste">Ajuste</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="movementQuantity">Quantidade:</label>
+                                        <input type="number" id="movementQuantity" min="1" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="movementReason">Motivo:</label>
+                                        <input type="text" id="movementReason" placeholder="Ex: Compra, Venda, Ajuste de inventário">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="movementNotes">Observações:</label>
+                                    <textarea id="movementNotes" rows="3"></textarea>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Registrar Movimentação</button>
+                                    <button type="button" class="btn btn-secondary" onclick="clearStockForm()">Limpar</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="stock-alerts">
+                            <h3>Alertas de Estoque</h3>
+                            <div id="stockAlerts" class="alerts-container">
+                                <!-- Alertas serão inseridos aqui -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stock-history">
+                        <h3>Histórico de Movimentações</h3>
+                        <div id="stockHistory" class="history-container">
+                            <!-- Histórico será inserido aqui -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Aba Relatórios -->
+            <section id="reports" class="tab-content">
+                <div class="reports-section">
+                    <h2>Relatórios</h2>
+                    
+                    <div class="reports-controls">
+                        <div class="report-filters">
+                            <h3>Filtros do Relatório</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="reportType">Tipo de Relatório:</label>
+                                    <select id="reportType">
+                                        <option value="inventory">Inventário Geral</option>
+                                        <option value="lowStock">Estoque Baixo</option>
+                                        <option value="movements">Movimentações</option>
+                                        <option value="value">Valor do Estoque</option>
+                                        <option value="category">Por Categoria</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="reportPeriod">Período:</label>
+                                    <select id="reportPeriod">
+                                        <option value="all">Todos os períodos</option>
+                                        <option value="today">Hoje</option>
+                                        <option value="week">Esta semana</option>
+                                        <option value="month">Este mês</option>
+                                        <option value="custom">Personalizado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row" id="customDateRange" style="display: none;">
+                                <div class="form-group">
+                                    <label for="startDate">Data Inicial:</label>
+                                    <input type="date" id="startDate">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="endDate">Data Final:</label>
+                                    <input type="date" id="endDate">
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button id="generateReportBtn" class="btn btn-primary">Gerar Relatório</button>
+                                <button id="exportReportBtn" class="btn btn-secondary" style="display: none;">Exportar PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reports-results">
+                        <div id="reportContent" class="report-content">
+                            <div class="no-report">
+                                <p>Selecione um tipo de relatório e clique em "Gerar Relatório" para visualizar os dados.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reports-charts">
+                        <div id="chartsContainer" class="charts-container" style="display: none;">
+                            <h3>Gráficos</h3>
+                            <div class="charts-grid">
+                                <div class="chart-item">
+                                    <h4>Produtos por Categoria</h4>
+                                    <canvas id="categoryChart"></canvas>
+                                </div>
+                                <div class="chart-item">
+                                    <h4>Valor do Estoque</h4>
+                                    <canvas id="valueChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="currentYear"></span> AlmoXpress. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
